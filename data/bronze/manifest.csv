@@ -1,0 +1,9 @@
+file_name,source,sha256,size_bytes,report_date,url,url_verified,acquisition_method,downloaded_at
+01.10.26_NLDC_PSP_834.xls,grid_india_psp,7dab10b7cbf8d913daa2c93772d6558b7a41e65a75352862ba884b0b52f28eaa,295936,2026-10-01,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+02.10.26_NLDC_PSP_491.xls,grid_india_psp,950a9e24da60c54989a9547cb7a84f5be45778980cb90177509bcecfdb5301c2,295936,2026-10-02,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+03.10.26_NLDC_PSP_697.xls,grid_india_psp,5ce3848fa40b725670f2f6bb6d58e4b61bd33487fa6829f1ee8c3e159ea2bf65,295424,2026-10-03,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+04.10.26_NLDC_PSP_696.xls,grid_india_psp,2411486115dbde3bd705c0378235238c4984a0d4b7550fea421af2784c9c4338,295936,2026-10-04,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+05.10.26_NLDC_PSP_931.xls,grid_india_psp,557943e0f12193ba60e071aadcb1fd506bca7dccfd39c4afe137e3adf1894470,303616,2026-10-05,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+06.10.26_NLDC_PSP_293.xls,grid_india_psp,782e9e8737edc8f8f1283758e61bfabd962e75e540c4cc1d8fffbe96a0c46f70,295936,2026-10-06,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+07.10.26_NLDC_PSP_721.xls,grid_india_psp,233a753f3e725e320832129e9f2a59954934896a48af062adb5f619e6ab334b5,295424,2026-10-07,https://grid-india.in/en/reports/daily-psp-report,false,manual_download,2026-12-18T14:43:41+00:00
+Power_Supply_Position_-_Energy_13018.pdf,cea_psp,bc31508cfcdcc5eaf796119a2612aa3d2926c78ad91392d8c66ca7e101b9a375,160030,2026-10-01,https://cea.nic.in/api/dashboardReports/download-pdf/en/348debff-7960-40eb-9cc6-d074ac279e1d,false,manual_download,2026-12-18T14:43:59+00:00
