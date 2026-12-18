@@ -1,0 +1,10 @@
+# Tested on Python 3.14.8 (macOS). Top-level dependencies, pinned to the versions verified.
+pandas==3.1.2
+duckdb==2.0.1
+pdfplumber==0.11.11
+openpyxl==3.1.5
+xlrd==2.0.2        # Grid-India dailies are legacy BIFF8 .xls
+pydantic==2.14.4
+pytest==9.2.0
+dbt-core==1.12.8
+dbt-duckdb==1.12.0 # tests only (no dbt models)

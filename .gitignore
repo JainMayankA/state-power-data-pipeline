@@ -1,0 +1,18 @@
+# environments
+.venv/
+.venv-dbt/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# rebuildable outputs
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+data/demo_work/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.user.yml
+
+# OS
+.DS_Store
