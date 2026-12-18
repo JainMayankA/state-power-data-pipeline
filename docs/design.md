@@ -62,7 +62,7 @@ For each state and month, `cea_month_check` compares Σ Grid-India *met* over th
 
 | Table | Grain | Key | Columns |
 |---|---|---|---|
-| `bronze_file_manifest` | one row per file per run (append-only log) | (run_id, file_name) | run_id, file_name, source, source_file_id (SHA-256), size_bytes, url, url_verified, report_date, ingested_at, status (`loaded` / `skipped_duplicate_hash` / `error`), error_detail |
+| `bronze_file_manifest` | one row per file per run (append-only log) | (run_id, file_name) | run_id, file_name, source, source_file_id (SHA-256), size_bytes, url (publisher page), report_date, ingested_at, status (`loaded` / `skipped_duplicate_hash` / `error`), error_detail |
 | `silver_state_energy` | one row per source × state × period × version | (source, state_code, period_start, report_version) | state_label, period_type (`day`/`month`), published_at, energy_required_mu, energy_supplied_mu, energy_shortfall_mu, required_is_derived, is_simulated, content_hash, source_file, source_file_id, ingested_at |
 | `silver_quarantine` | one row per rejected record | none (append-only) | run_id, check_name, reason, source, source_file, source_file_id, state_code, period_start, report_version, the three energy values, quarantined_at |
 | `gold_staging` | one row per target state × window day | (state_code, date) | Same columns as published gold; rebuilt every run; the audit target |
@@ -82,6 +82,7 @@ dbt's `--store-failures` tables (schema `main_dbt_test__audit`) are read by `qua
 6. **CEA:** a monthly job polls the listing and loads Provisional, then Revised (the parser already reads the version).
 
 ## 4. Assumptions
+- Files were downloaded manually from the publishers' report pages (allowed for this assignment). Provenance is the publisher page plus download time and SHA-256 in `data/bronze/manifest.csv`. Automated download is the production step in §3.
 - The filename `DD.MM.YY` is the event date ("Report for previous day"). *Date of Reporting* is the publication date, at date granularity.
 - Grid-India "Energy Met" equals energy supplied, and "Energy Shortage" equals energy not supplied. Required = met + shortage.
 - State names in Section C are stable. Each target state appears once per file (verified for all 7).
@@ -102,7 +103,6 @@ dbt's `--store-failures` tables (schema `main_dbt_test__audit`) are read by `qua
 - **No RLDC daily cross-check.** Regional (NRLDC/WRLDC/SRLDC) daily reports were not ingested.
 - **No real Grid-India re-issue found** for 01–07 Oct 2026, so corrections are demonstrated with a simulated file.
 - **No CEA Provisional report** for Oct-2026 in bronze, so the real provisional→revised correction is not demonstrated.
-- Exact download URLs could not be confirmed (Grid-India renders client-side; the CEA link was not hash-checked). `manifest.csv` marks `url_verified=false`.
 
 ## 7. Decision log
 

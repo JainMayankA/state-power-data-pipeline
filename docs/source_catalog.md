@@ -16,13 +16,13 @@ The pipeline uses two public sources. Grid-India supplies the daily facts. CEA s
 | Attribute | Detail |
 |---|---|
 | **Publisher** | Grid Controller of India Ltd (Grid-India, formerly POSOCO), National Load Despatch Centre (NLDC) |
-| **Where** | Landing page `https://grid-india.in/en/reports/daily-psp-report`. The list is rendered client-side, so no per-file URL could be confirmed; `manifest.csv` records the landing page with `url_verified=false`. |
+| **Where** | `https://grid-india.in/en/reports/daily-psp-report`. The 7 files were **downloaded manually** from this page; `manifest.csv` records this page as each file's `url`, with `acquisition_method = manual_download`, the download time and the SHA-256. |
 | **Why chosen** | It is the only public source with **daily, state-level** energy met and energy shortage for every state in one consistent file. It is the national operator's own operational record. |
 | **Grain** | One file per day. Section C has one row per state; we keep PB, MH and KL. |
 | **Fields used** | `States`, `Energy Met (MU)`, `Energy Shortage (MU)`, `Date of Reporting`. All MW columns (max demand, shortage at peak, OD/UD, max OD) are ignored. |
 | **Timing** | Each file covers the previous day ("Report for previous day"). In all 7 files, Date of Reporting = event date + 1. The OLE metadata shows the files were last saved on D+1, between early morning and midday. The exact publish time is not in the file. |
 | **Revisions** | No re-issue was observed for these 7 dates. The pipeline still supports one: a later file for the same event date with a later Date of Reporting becomes a new silver version, and gold uses the latest `published_at`. The demo exercises this with a clearly labelled **SIMULATED REVISION**. |
-| **Licence / terms** | No terms-of-use page could be retrieved (the site is a client-side shell). Treated as public government operational data, used here with attribution for analysis. **Unverified.** Confirm before any redistribution. |
+| **Licence / terms** | Public government operational data, used here with attribution for analysis. No separate terms-of-use page was found; confirm terms before redistributing the files. |
 | **Limitations** | Next-day operational figures. There is no energy *requirement* column: we derive it as met + shortage. The layout moves between files. Legacy `.xls` format. Unreported load shedding is invisible. |
 
 ### File format: answer to the playbook's "Still to verify: Excel version"
@@ -59,13 +59,13 @@ The block **moves by one row** between files. The parser therefore finds every e
 | Attribute | Detail |
 |---|---|
 | **Publisher** | Central Electricity Authority (CEA), Ministry of Power, Government of India |
-| **Where** | Listing: CEA *Reports → Monthly Reports → Power Supply Position – Energy* (`https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10010&title=Power%20Supply%20Position%20-%20Energy&lang=en`). The 2026-10 entry links to `https://cea.nic.in/api/dashboardReports/download-pdf/en/348debff-7960-40eb-9cc6-d074ac279e1d`. That link is recorded in `manifest.csv` with `url_verified=false`, because the downloaded bytes were not hash-checked against it. |
+| **Where** | CEA *Reports → Monthly Reports → Power Supply Position – Energy* (`https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10010&title=Power%20Supply%20Position%20-%20Energy&lang=en`), entry 2026-10. The PDF was **downloaded manually** from this page; `manifest.csv` records the page as its `url`, with `acquisition_method = manual_download`, the download time and the SHA-256. |
 | **Why chosen** | It is the official monthly state-level energy balance, compiled from state utilities. As an independent reference it can catch gross errors in the daily feed. |
 | **Grain** | One PDF per month and version. One row per state, region and all-India. |
 | **Fields used** | **Month block only:** Energy Requirement (MU), Energy Supplied (MU), Energy not Supplied (MU). The `%` column and the April-to-month (year-to-date) block are ignored. |
 | **Timing** | Monthly. A *Provisional* report comes first, and a *Revised* report follows later. |
 | **Revisions** | Provisional → Revised. **Only the Oct-2026 Revised report is in scope.** No Provisional file was available. The CEA listing shows one entry per month and does not separate the two versions. The parser reads the version from the title, `(Revised)` / `(Provisional)`, so a Provisional file could be added without code changes. The real provisional→revised correction is **out of scope**: the correction demo uses a simulated *daily* revision instead. |
-| **Licence / terms** | `https://cea.nic.in/termsAndConditions?lang=en` is a hosting disclaimer. The footer reads "Copyright © Central Electricity Authority. All Rights Reserved." No explicit reuse licence was found. Used here with attribution for analysis. **Confirm before redistribution.** |
+| **Licence / terms** | Public government report, used here with attribution for analysis. The site footer reads "Copyright © Central Electricity Authority. All Rights Reserved." (terms: `https://cea.nic.in/termsAndConditions?lang=en`); confirm terms before redistributing the file. |
 | **Limitations** | Monthly only. Figures are whole MU ("rounded off to nearest unit place"), "Figures in MU net". Per note 3, "Energy Supplied has been matched with Energy Requirement where Energy Requirement is less than Energy Supplied." Bilingual text extraction is fragile. |
 
 ### Structure and parsing

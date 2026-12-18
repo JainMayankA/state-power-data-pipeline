@@ -69,21 +69,15 @@ STATE_ALIASES: dict[str, str] = {
     "keralam": "KL",
 }
 
-# Where each source is published. Grid-India's daily list renders client-side, so
-# no per-file URL was confirmed: we record the landing page (url_verified=false).
-# The CEA month link comes from the CEA listing page; its bytes were not hash-checked.
-SOURCE_URLS: dict[str, dict[str, str]] = {
-    SOURCE_GRID_INDIA: {
-        "default": "https://grid-india.in/en/reports/daily-psp-report",
-    },
-    SOURCE_CEA: {
-        "default": (
-            "https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003"
-            "&subSubHeadingId=10010&title=Power%20Supply%20Position%20-%20Energy&lang=en"
-        ),
-        "2026-10": "https://cea.nic.in/api/dashboardReports/download-pdf/en/348debff-7960-40eb-9cc6-d074ac279e1d",
-    },
+# Publisher page each source's files were manually downloaded from (recorded in the manifest).
+SOURCE_URLS: dict[str, str] = {
+    SOURCE_GRID_INDIA: "https://grid-india.in/en/reports/daily-psp-report",
+    SOURCE_CEA: (
+        "https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003"
+        "&subSubHeadingId=10010&title=Power%20Supply%20Position%20-%20Energy&lang=en"
+    ),
 }
+ACQUISITION_METHOD = "manual_download"  # allowed for this assignment
 
 
 def window_dates() -> list[date]:

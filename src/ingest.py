@@ -25,8 +25,7 @@ CREATE TABLE IF NOT EXISTS bronze_file_manifest (
     source          VARCHAR,
     source_file_id  VARCHAR,   -- SHA-256 of the raw bytes
     size_bytes      BIGINT,
-    url             VARCHAR,
-    url_verified    BOOLEAN,
+    url             VARCHAR,   -- publisher page the file was manually downloaded from
     report_date     DATE,      -- event date (daily) or month start (CEA); NULL if unparseable
     ingested_at     TIMESTAMP,
     status          VARCHAR,   -- loaded | skipped_duplicate_hash | error
@@ -67,13 +66,8 @@ def discover(bronze_dir: Path) -> list[BronzeFile]:
     return files
 
 
-def url_for(source: str, report_date) -> tuple[str, bool]:
-    urls = config.SOURCE_URLS.get(source, {})
-    if report_date is not None:
-        key = report_date.strftime("%Y-%m")
-        if key in urls:
-            return urls[key], False  # listed link, bytes not hash-verified against it
-    return urls.get("default", ""), False
+def url_for(source: str) -> str:
+    return config.SOURCE_URLS.get(source, "")
 
 
 def already_loaded(con: duckdb.DuckDBPyConnection, sha: str) -> bool:
@@ -85,10 +79,9 @@ def already_loaded(con: duckdb.DuckDBPyConnection, sha: str) -> bool:
 
 
 def record(con, run_id: str, bf: BronzeFile, status: str, report_date=None, error: str | None = None) -> None:
-    url, verified = url_for(bf.source, report_date)
     con.execute(
-        "INSERT INTO bronze_file_manifest VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-        [run_id, bf.path.name, bf.source, bf.sha256, bf.size_bytes, url, verified, report_date,
+        "INSERT INTO bronze_file_manifest VALUES (?,?,?,?,?,?,?,?,?,?)",
+        [run_id, bf.path.name, bf.source, bf.sha256, bf.size_bytes, url_for(bf.source), report_date,
          datetime.now(timezone.utc).replace(tzinfo=None), status, error],
     )
 
@@ -103,12 +96,11 @@ def write_manifest_csv(bronze_dir: Path, files: list[BronzeFile], con) -> Path:
     )
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["file_name", "source", "sha256", "size_bytes", "report_date", "url", "url_verified",
+        w.writerow(["file_name", "source", "sha256", "size_bytes", "report_date", "url",
                     "acquisition_method", "downloaded_at"])
         for bf in files:
             rd = dates.get(bf.sha256)
-            url, verified = url_for(bf.source, rd)
             mtime = datetime.fromtimestamp(bf.path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
-            w.writerow([bf.path.name, bf.source, bf.sha256, bf.size_bytes, rd or "", url,
-                        str(verified).lower(), "manual_download", mtime])
+            w.writerow([bf.path.name, bf.source, bf.sha256, bf.size_bytes, rd or "", url_for(bf.source),
+                        config.ACQUISITION_METHOD, mtime])
     return out
