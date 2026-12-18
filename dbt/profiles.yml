@@ -1,0 +1,8 @@
+gridpower:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Set by src/quality.py from src/config.py (WAREHOUSE_PATH / --warehouse).
+      path: "{{ env_var('GRIDPOWER_DUCKDB_PATH') }}"
+      threads: 1

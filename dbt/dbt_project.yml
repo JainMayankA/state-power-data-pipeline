@@ -1,0 +1,11 @@
+# dbt-duckdb is used for TESTS ONLY (architect decision): no models are built here.
+# Tables are created by the Python pipeline and declared as sources in models/schema.yml.
+name: gridpower
+version: "1.0.0"
+config-version: 2
+profile: gridpower
+model-paths: ["models"]
+test-paths: ["tests"]
+
+data_tests:
+  +store_failures: true   # failing rows land in schema main_dbt_test__audit -> quality_results

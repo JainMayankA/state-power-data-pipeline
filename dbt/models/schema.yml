@@ -1,0 +1,39 @@
+version: 2
+
+# All checked tables are produced by the Python pipeline (src/silver.py, src/gold.py).
+sources:
+  - name: warehouse
+    schema: main
+    tables:
+      - name: silver_state_energy
+        description: One row per (source, state, period, report_version); versions ordered by published_at.
+        columns:
+          - name: source
+            data_tests: [not_null]
+          - name: state_code
+            data_tests: [not_null]
+          - name: period_start
+            data_tests: [not_null]
+          - name: report_version
+            data_tests: [not_null]
+          - name: source_file_id
+            data_tests: [not_null]
+
+      - name: silver_quarantine
+        description: Rows blocked at the silver boundary, with check_name, reason and source_file_id.
+        columns:
+          - name: check_name
+            data_tests: [not_null]
+          - name: source_file_id
+            data_tests: [not_null]
+
+      - name: gold_staging
+        description: Write-Audit-Publish staging table (TARGET_STATES x DATE_WINDOW spine).
+        columns:
+          - name: state_code
+            data_tests: [not_null]
+          - name: date
+            data_tests: [not_null]
+
+      - name: cea_month_check
+        description: Grid-India window sum vs CEA monthly figure prorated by calendar days.

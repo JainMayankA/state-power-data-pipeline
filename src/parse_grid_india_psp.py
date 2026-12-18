@@ -15,11 +15,13 @@ Rule: ``published_at >= event_date + 1 day`` (a later re-issue / revision is all
 """
 from __future__ import annotations
 
+import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
+import xlrd
 
 from src import config
 from src.models import EnergyRecord, ParsedFile, ParseError
@@ -70,9 +72,17 @@ def _parse_report_date(v) -> date:
 
 
 def read_sheet(path: Path) -> pd.DataFrame:
-    engine = "xlrd" if path.suffix.lower() == ".xls" else "openpyxl"
+    """Return sheet MOP_E as a grid of raw cell values (row/col = Excel position - 1)."""
     try:
-        return pd.read_excel(path, sheet_name=SHEET, header=None, engine=engine)
+        if path.suffix.lower() == ".xls":
+            # Legacy BIFF8 workbook: read with xlrd directly (pandas' xlrd engine is deprecated).
+            with open(os.devnull, "w") as quiet:
+                book = xlrd.open_workbook(str(path), logfile=quiet, on_demand=True)
+                sheet = book.sheet_by_name(SHEET)
+                rows = [sheet.row_values(r) for r in range(sheet.nrows)]
+                book.release_resources()
+            return pd.DataFrame(rows, dtype=object)
+        return pd.read_excel(path, sheet_name=SHEET, header=None, engine="openpyxl")
     except Exception as e:  # corrupt file, missing sheet, wrong format
         raise ParseError(f"cannot read sheet {SHEET} from {path.name}: {type(e).__name__}: {e}") from e
 
