@@ -5,9 +5,6 @@ The three blocks at the top are the live knobs: edit them and re-run
 """
 from __future__ import annotations
 
-# =============================================================================
-# LIVE KNOBS: safe to edit during a walkthrough
-# =============================================================================
 
 # State code -> name as printed in Grid-India's daily PSP (Section C, "States").
 TARGET_STATES: dict[str, str] = {
@@ -41,7 +38,6 @@ from datetime import date, timedelta  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 # Project root resolves from this file's location, so it works on any machine.
-# The default resolves to /Users/mayankambalaljain/GridPower on the author's laptop.
 PROJECT_ROOT: Path = Path(os.environ.get("GRIDPOWER_ROOT", Path(__file__).resolve().parents[1]))
 
 DATA_DIR = PROJECT_ROOT / "data"
@@ -61,7 +57,7 @@ SOURCE_GRID_INDIA = "grid_india_psp"
 SOURCE_CEA = "cea_psp"
 
 # Every name variant seen in the sources, mapped to our state code.
-# CEA prints Kerala as "Keralam" (verified in the Oct-2026 Revised PDF).
+# CEA prints Kerala as "Keralam".
 STATE_ALIASES: dict[str, str] = {
     "punjab": "PB",
     "maharashtra": "MH",
@@ -77,7 +73,7 @@ SOURCE_URLS: dict[str, str] = {
         "&subSubHeadingId=10010&title=Power%20Supply%20Position%20-%20Energy&lang=en"
     ),
 }
-ACQUISITION_METHOD = "manual_download"  # allowed for this assignment
+ACQUISITION_METHOD = "manual_download"
 
 
 def window_dates() -> list[date]:
@@ -86,7 +82,7 @@ def window_dates() -> list[date]:
 
 
 def days_in_month(d: date) -> int:
-    """Proration denominator from the calendar (31 for October), never hard-coded."""
+    """Days in the month of `d` (proration denominator, e.g. 31 for October)."""
     return calendar.monthrange(d.year, d.month)[1]
 
 
@@ -105,7 +101,7 @@ def expected_gold_rows() -> int:
 
 
 def dbt_vars() -> str:
-    """Thresholds and expectations passed to dbt via --vars (single source of truth)."""
+    """Thresholds and expected row count, passed to dbt via --vars."""
     return json.dumps(
         {
             **QUALITY_THRESHOLDS,
